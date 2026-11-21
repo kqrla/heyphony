@@ -47,6 +47,11 @@ const stages = [
       "carry the broadest branch's structured tools, javascript sdk, allow and lookup integration, calling code, and live timeline through repeatable end-to-end checks.",
   },
   {
+    title: "on-call / tool calling and query making",
+    description:
+      "while a call is live, let the agent call tools and make queries mid-conversation: look something up, read a record, check a thread, and bring the result back into the same call without ending it.",
+  },
+  {
     title: "harden / deployment and data boundaries",
     description:
       "document tls, provider authentication, restrictive file permissions, retention, rate limits, service management, and safe remote access without generalizing one branch's gates to every branch.",

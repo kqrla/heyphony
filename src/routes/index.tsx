@@ -72,8 +72,8 @@ const notThese = [
     description: "the number and carrier account remain yours. the toolkit runs on a host you control.",
   },
   {
-    title: "not a finished voice personality.",
-    description: "the baseline connects communication rails; it does not pretend every conversation is autonomous.",
+    title: "not an ivr campaign caller itself.",
+    description: "no phone menus, no dial trees, no automated outbound campaigns. the number answers as itself, one conversation at a time.",
   },
 ];
 
