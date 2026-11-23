@@ -33,6 +33,8 @@ const footerLinkGroups = [
       { to: "/features", label: "features" },
       { to: "/features/capabilities", label: "capabilities" },
       { to: "/features/supports", label: "supports" },
+      { to: "/compare", label: "compare" },
+      { to: "/get", label: "get" },
     ],
   },
   {

@@ -13,9 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BranchesRouteImport } from './routes/branches'
 import { Route as CloudRouteImport } from './routes/cloud'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as CoverageRouteImport } from './routes/coverage'
+import { Route as GetRouteImport } from './routes/get'
 import { Route as HowItRunsRouteImport } from './routes/how-it-runs'
 import { Route as PhilosophyRouteImport } from './routes/philosophy'
+import { Route as PickRouteImport } from './routes/pick'
 import { Route as ProblemRouteImport } from './routes/problem'
 import { Route as PurposeRouteImport } from './routes/purpose'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -49,9 +52,19 @@ const CloudRoute = CloudRouteImport.update({
   path: '/cloud',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CoverageRoute = CoverageRouteImport.update({
   id: '/coverage',
   path: '/coverage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GetRoute = GetRouteImport.update({
+  id: '/get',
+  path: '/get',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowItRunsRoute = HowItRunsRouteImport.update({
@@ -62,6 +75,11 @@ const HowItRunsRoute = HowItRunsRouteImport.update({
 const PhilosophyRoute = PhilosophyRouteImport.update({
   id: '/philosophy',
   path: '/philosophy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PickRoute = PickRouteImport.update({
+  id: '/pick',
+  path: '/pick',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProblemRoute = ProblemRouteImport.update({
@@ -130,9 +148,12 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/branches': typeof BranchesRoute
   '/cloud': typeof CloudRoute
+  '/compare': typeof CompareRoute
   '/coverage': typeof CoverageRoute
+  '/get': typeof GetRoute
   '/how-it-runs': typeof HowItRunsRoute
   '/philosophy': typeof PhilosophyRoute
+  '/pick': typeof PickRoute
   '/problem': typeof ProblemRoute
   '/purpose': typeof PurposeRoute
   '/roadmap': typeof RoadmapRoute
@@ -151,9 +172,12 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/branches': typeof BranchesRoute
   '/cloud': typeof CloudRoute
+  '/compare': typeof CompareRoute
   '/coverage': typeof CoverageRoute
+  '/get': typeof GetRoute
   '/how-it-runs': typeof HowItRunsRoute
   '/philosophy': typeof PhilosophyRoute
+  '/pick': typeof PickRoute
   '/problem': typeof ProblemRoute
   '/purpose': typeof PurposeRoute
   '/roadmap': typeof RoadmapRoute
@@ -173,9 +197,12 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/branches': typeof BranchesRoute
   '/cloud': typeof CloudRoute
+  '/compare': typeof CompareRoute
   '/coverage': typeof CoverageRoute
+  '/get': typeof GetRoute
   '/how-it-runs': typeof HowItRunsRoute
   '/philosophy': typeof PhilosophyRoute
+  '/pick': typeof PickRoute
   '/problem': typeof ProblemRoute
   '/purpose': typeof PurposeRoute
   '/roadmap': typeof RoadmapRoute
@@ -196,9 +223,12 @@ export interface FileRouteTypes {
     | '/about'
     | '/branches'
     | '/cloud'
+    | '/compare'
     | '/coverage'
+    | '/get'
     | '/how-it-runs'
     | '/philosophy'
+    | '/pick'
     | '/problem'
     | '/purpose'
     | '/roadmap'
@@ -217,9 +247,12 @@ export interface FileRouteTypes {
     | '/about'
     | '/branches'
     | '/cloud'
+    | '/compare'
     | '/coverage'
+    | '/get'
     | '/how-it-runs'
     | '/philosophy'
+    | '/pick'
     | '/problem'
     | '/purpose'
     | '/roadmap'
@@ -238,9 +271,12 @@ export interface FileRouteTypes {
     | '/about'
     | '/branches'
     | '/cloud'
+    | '/compare'
     | '/coverage'
+    | '/get'
     | '/how-it-runs'
     | '/philosophy'
+    | '/pick'
     | '/problem'
     | '/purpose'
     | '/roadmap'
@@ -260,9 +296,12 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BranchesRoute: typeof BranchesRoute
   CloudRoute: typeof CloudRoute
+  CompareRoute: typeof CompareRoute
   CoverageRoute: typeof CoverageRoute
+  GetRoute: typeof GetRoute
   HowItRunsRoute: typeof HowItRunsRoute
   PhilosophyRoute: typeof PhilosophyRoute
+  PickRoute: typeof PickRoute
   ProblemRoute: typeof ProblemRoute
   PurposeRoute: typeof PurposeRoute
   RoadmapRoute: typeof RoadmapRoute
@@ -307,11 +346,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CloudRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/coverage': {
       id: '/coverage'
       path: '/coverage'
       fullPath: '/coverage'
       preLoaderRoute: typeof CoverageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/get': {
+      id: '/get'
+      path: '/get'
+      fullPath: '/get'
+      preLoaderRoute: typeof GetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-it-runs': {
@@ -326,6 +379,13 @@ declare module '@tanstack/react-router' {
       path: '/philosophy'
       fullPath: '/philosophy'
       preLoaderRoute: typeof PhilosophyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pick': {
+      id: '/pick'
+      path: '/pick'
+      fullPath: '/pick'
+      preLoaderRoute: typeof PickRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/problem': {
@@ -420,9 +480,12 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BranchesRoute: BranchesRoute,
   CloudRoute: CloudRoute,
+  CompareRoute: CompareRoute,
   CoverageRoute: CoverageRoute,
+  GetRoute: GetRoute,
   HowItRunsRoute: HowItRunsRoute,
   PhilosophyRoute: PhilosophyRoute,
+  PickRoute: PickRoute,
   ProblemRoute: ProblemRoute,
   PurposeRoute: PurposeRoute,
   RoadmapRoute: RoadmapRoute,

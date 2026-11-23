@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Pause } from "lucide-react";
 import type { ReactNode } from "react";
+import { setupDelivery } from "@/lib/heyphony-offerings";
 import {
   BigHeading,
   BriefNote,
@@ -95,6 +96,7 @@ const sections: { id: string; title: string; columns?: 2 | 3; items: CoverageIte
       { name: "call history", status: "implemented", note: "read-only access to linphone sqlite history." },
       { name: "carrier email import", status: "implemented", note: "message parsing and attachment import for supported carrier-email routes." },
       { name: "agent-friendly setup", status: "implemented", note: "noninteractive questions and options are returned as structured data." },
+      { name: "automatic forwarding configuration", status: setupDelivery.forwarding.status, note: "provider hooks prepare forwarding destinations and apply settings where the carrier exposes an api. portal-only carriers still need a manual step; configuration is not proof of delivery." },
     ],
   },
   {
@@ -104,7 +106,7 @@ const sections: { id: string; title: string; columns?: 2 | 3; items: CoverageIte
       { name: "voip.ms sms", status: "implemented, not carrier-verified", note: "wired single-recipient http adapter behind explicit send gates." },
       { name: "flowroute sms", status: "implemented, not carrier-verified", note: "wired single-recipient http adapter behind explicit send gates." },
       { name: "signalwire sms", status: "implemented, not carrier-verified", note: "wired single-recipient http adapter behind explicit send gates." },
-      { name: "anveo purchasing", status: "designed" },
+      { name: "anveo purchasing", status: setupDelivery.anveo.status, note: "area stock, rate-plan pricing, and order preparation are set up. the paid order remains an explicit operator step; automatic purchase is gated off." },
       { name: "autonomous voicemail", status: "needs a probe first" },
       { name: "campaigns and schedules", status: "not built" },
     ],
@@ -160,7 +162,6 @@ const sections: { id: string; title: string; columns?: 2 | 3; items: CoverageIte
     items: [
       { name: "hosted heyphony service", status: "planned" },
       { name: "one-command voicemail delivery", status: "planned" },
-      { name: "automatic forwarding configuration", status: "designed" },
     ],
   },
 ];
