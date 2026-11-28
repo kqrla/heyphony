@@ -2,6 +2,7 @@
 
 ## current work
 
+- [x] add the voice-only/call-heavy and text-first comparison sections to /compare
 - [x] finish and verify the preceding Cloud, home, and roadmap updates
 - [x] review current repository guidance and add an unlisted /pick page
 - [x] update coverage for Anveo purchasing and automatic forwarding setup
