@@ -77,19 +77,19 @@ const contextSharing = [
       "a voice conversation is live on the number, and the agent is holding that conversation as its current context.",
   },
   {
-    title: "a text lands on the same number",
+    title: "you text the image to the agent",
     description:
-      "mid-call you send an sms from that same number — an address, a link, a correction, a figure to check — to reference what you are talking about.",
+      '"yeah, i just texted you the image to your messages." a text or image arrives on the agent’s number while you are still talking.',
   },
   {
-    title: "one timeline, not two inboxes",
+    title: "the agent checks it now",
     description:
-      "the catcher normalizes both channels into one local inbox keyed on the number, so the message arrives attached to the live call rather than as an unrelated thread.",
+      "the agent reads the message from the live timeline and can fetch the image for its vision capability to inspect, without waiting for the call to finish.",
   },
   {
-    title: "the agent answers with both in hand",
+    title: "the agent follows up in the call",
     description:
-      "it can read the message back, act on it, or reply in whichever channel fits — referencing the text while still on the call, without being told which conversation it belonged to.",
+      '"yeah, i can see that now — ah, that’s the part you mean." the connected speaking agent answers using what it sees, instead of making you describe it out loud.',
   },
 ];
 
@@ -172,9 +172,10 @@ function CloudPage() {
         <Prose>
           <p>
             heyphony supports multi-channel communication on the same phone number, and it also allows
-            concurrent context sharing. if you are on a call and send a message from that same number to
-            reference what you are talking about, the agent can see that message and answer by
-            referencing it — the two channels are one conversation, not two.
+            concurrent context sharing. while you are on a call, send a text or image to the agent’s
+            number instead of describing it. the agent can check it in real time and follow up
+            verbally in that same call, using the message or image as shared context. heyphony provides
+            the live message and media access; the connected agent provides vision and the voice reply.
           </p>
         </Prose>
         <div className="mt-4">

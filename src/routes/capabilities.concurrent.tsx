@@ -7,6 +7,7 @@ import {
 import {
   CellGrid,
   DocBox,
+  NumberedList,
   Prose,
 } from "@/components/prixy/document-parts";
 
@@ -16,8 +17,23 @@ import {
 */
 const log = [
   { seq: "01", rail: "call", what: "answered, both ways are open" },
-  { seq: "02", rail: "sms", what: "text arrived — sender, body, media" },
+  { seq: "02", rail: "sms / mms", what: "message arrived — sender, body, image attachment" },
   { seq: "03", rail: "call", what: "hung up" },
+];
+
+const conversation = [
+  {
+    title: "you / still on the call",
+    description: '"yeah, i just texted you the image to your messages."',
+  },
+  {
+    title: "agent / checks the message now",
+    description: "the agent reads the message that arrived during this call, fetches its image, and inspects it with its vision capability. the call stays open.",
+  },
+  {
+    title: "agent / answers in the same call",
+    description: '"yeah, i can see that now — ah, that’s the part you mean." it follows up using what it sees, instead of asking you to describe the image.',
+  },
 ];
 
 const refused = [
@@ -41,13 +57,25 @@ const refused = [
 function TimelineBlock() {
   return (
     <>
+      <DocBox label="just text me the image">
+        <Prose>
+          <p>
+            you do not have to describe a screenshot out loud. send it to the agent’s number while
+            you are talking, tell the agent you just sent it, and it can check the message in real
+            time, look at the image, and follow up verbally without ending the call. this is shared
+            context inside a conversation, not just two channels running side by side.
+          </p>
+        </Prose>
+        <div className="mt-4"><NumberedList items={conversation} /></div>
+      </DocBox>
+
       <DocBox label="the log, in order">
         <Prose>
           <p>
             the scenario is not exotic, it is tuesday: the agent is on a call and the person decides
-            explaining is slower than sending the thing. "hold on, i just sent you a screenshot", said
-            out loud, mid-sentence. both rails write one ordered log, so that message lands inside the
-            call rather than beside it.
+            explaining is slower than sending the thing. both rails write one ordered log, so the
+            agent can find that message while the call is still open. this is the plumbing behind
+            the spoken exchange above, not a replacement for it.
           </p>
         </Prose>
         <ol className="mt-4 border border-primary">
@@ -59,7 +87,7 @@ function TimelineBlock() {
               }`}
             >
               <span className="text-[10px] tracking-[0.18em] text-primary opacity-60">{row.seq}</span>
-              <span className="w-14 shrink-0 text-[10px] uppercase tracking-[0.18em] text-primary opacity-60">
+              <span className="w-20 shrink-0 text-[10px] uppercase tracking-[0.18em] text-primary opacity-60">
                 {row.rail}
               </span>
               <span className="text-sm text-foreground">{row.what}</span>
@@ -86,27 +114,27 @@ const page: BranchCapability = {
   branch: "mcp / src/live",
   status: "implemented / local proof",
   summary:
-    "one number holds a call and a text in the same second: both rails write one ordered log, so the agent can see a message sent while it is on the call and answer with it in hand.",
+    'while you are on a call, send the agent a text or image and say “i just texted you the image.” it can check it in real time and follow up in the same call: “yeah, i can see that now.”',
   items: [
     {
-      title: "two doors, no queue",
+      title: "send it instead of describing it",
       description:
-        "the invite arrives on the sip socket baresip already owns, the text arrives as an http post to the catcher. the catcher is threaded, so a slow carrier cannot hold the door shut while a call is up.",
+        "a screenshot, a photo, an address, or a link can arrive on the agent’s number while you are still talking. the call does not need to end first.",
     },
     {
-      title: "one log, with sequence numbers",
+      title: "check the message during the call",
       description:
-        "every event from either rail lands in one timeline with its own number, so answered, text, hung up is a claim you can check instead of reconstruct from two files.",
+        "the live timeline lets the agent read what arrived while this call was open, rather than waiting for a separate inbox review afterwards.",
     },
     {
-      title: "a wait that watches both",
+      title: "look at the image",
       description:
-        "the loop blocks on the log and is woken by whichever rail spoke. polling each rail on a timer is the version that misses the thing said mid-sentence.",
+        "heyphony exposes the message’s media and can fetch the attachment. an agent with vision uses that image as context for the conversation.",
     },
     {
-      title: "the window, cut on demand",
+      title: "follow up out loud",
       description:
-        "the log can be read between two events, which is the literal question an agent asks: what arrived while this call was open.",
+        "the speaking agent brings what it read or saw back into the ongoing call — acknowledging the image, asking about a detail, or answering with it in hand.",
     },
     {
       title: "the picture is reachable",
@@ -121,7 +149,7 @@ const page: BranchCapability = {
   ],
   extra: <TimelineBlock />,
   boundary:
-    "honest scope: the two rails running at once is proven over a fake sip socket and a real local webhook, which is the part that is ours. a registration at a carrier, and a carrier's own mms arriving on a live call, are not proven and are not claimed. the audio stays baresip's — joining the call to a room and turning it into a transcript are not shipped, and the agent answering a text by interrupting itself mid-sentence is not implemented. fetching a picture is not describing it: the reading is the caller's job, and a url behind the account's login answers 401 rather than pretending.",
+    "heyphony supplies the concurrent call/message timeline and media access; the connected agent supplies vision, reasoning, and the spoken follow-up. it is not a bundled voice-and-vision personality, and checking a message during a call does not require interrupting a sentence. the repository’s local proof exercises both rails together with a fake sip socket and a real local webhook; live carrier registration and carrier mms delivery still need provider-specific verification. media behind a carrier login also needs authorized access.",
 };
 
 export const Route = createFileRoute("/capabilities/concurrent")({

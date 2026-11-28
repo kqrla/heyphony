@@ -2,6 +2,9 @@
 
 ## current work
 
+- [ ] correct concurrent context sharing around mid-call text/image inspection and spoken follow-up
+- [ ] verify repo-supported scope, the updated reading flow, and commit the correction
+
 - [x] add /capabilities/concurrent for reading a text sent while the agent is on the call
 - [x] add the voice-only/call-heavy and text-first comparison sections to /compare
 - [x] finish and verify the preceding Cloud, home, and roadmap updates
