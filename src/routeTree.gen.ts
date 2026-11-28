@@ -26,6 +26,7 @@ import { Route as CapabilitiesIndexRouteImport } from './routes/capabilities.ind
 import { Route as CapabilitiesAllowlistRouteImport } from './routes/capabilities.allowlist'
 import { Route as CapabilitiesCallheavyRouteImport } from './routes/capabilities.callheavy'
 import { Route as CapabilitiesCloudmobileRouteImport } from './routes/capabilities.cloudmobile'
+import { Route as CapabilitiesConcurrentRouteImport } from './routes/capabilities.concurrent'
 import { Route as CapabilitiesForwardingRouteImport } from './routes/capabilities.forwarding'
 import { Route as CapabilitiesLookupRouteImport } from './routes/capabilities.lookup'
 import { Route as FeaturesIndexRouteImport } from './routes/features.index'
@@ -117,6 +118,11 @@ const CapabilitiesCloudmobileRoute = CapabilitiesCloudmobileRouteImport.update({
   path: '/capabilities/cloudmobile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CapabilitiesConcurrentRoute = CapabilitiesConcurrentRouteImport.update({
+  id: '/capabilities/concurrent',
+  path: '/capabilities/concurrent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CapabilitiesForwardingRoute = CapabilitiesForwardingRouteImport.update({
   id: '/capabilities/forwarding',
   path: '/capabilities/forwarding',
@@ -160,6 +166,7 @@ export interface FileRoutesByFullPath {
   '/capabilities/allowlist': typeof CapabilitiesAllowlistRoute
   '/capabilities/callheavy': typeof CapabilitiesCallheavyRoute
   '/capabilities/cloudmobile': typeof CapabilitiesCloudmobileRoute
+  '/capabilities/concurrent': typeof CapabilitiesConcurrentRoute
   '/capabilities/forwarding': typeof CapabilitiesForwardingRoute
   '/capabilities/lookup': typeof CapabilitiesLookupRoute
   '/features/capabilities': typeof FeaturesCapabilitiesRoute
@@ -184,6 +191,7 @@ export interface FileRoutesByTo {
   '/capabilities/allowlist': typeof CapabilitiesAllowlistRoute
   '/capabilities/callheavy': typeof CapabilitiesCallheavyRoute
   '/capabilities/cloudmobile': typeof CapabilitiesCloudmobileRoute
+  '/capabilities/concurrent': typeof CapabilitiesConcurrentRoute
   '/capabilities/forwarding': typeof CapabilitiesForwardingRoute
   '/capabilities/lookup': typeof CapabilitiesLookupRoute
   '/features/capabilities': typeof FeaturesCapabilitiesRoute
@@ -209,6 +217,7 @@ export interface FileRoutesById {
   '/capabilities/allowlist': typeof CapabilitiesAllowlistRoute
   '/capabilities/callheavy': typeof CapabilitiesCallheavyRoute
   '/capabilities/cloudmobile': typeof CapabilitiesCloudmobileRoute
+  '/capabilities/concurrent': typeof CapabilitiesConcurrentRoute
   '/capabilities/forwarding': typeof CapabilitiesForwardingRoute
   '/capabilities/lookup': typeof CapabilitiesLookupRoute
   '/features/capabilities': typeof FeaturesCapabilitiesRoute
@@ -235,6 +244,7 @@ export interface FileRouteTypes {
     | '/capabilities/allowlist'
     | '/capabilities/callheavy'
     | '/capabilities/cloudmobile'
+    | '/capabilities/concurrent'
     | '/capabilities/forwarding'
     | '/capabilities/lookup'
     | '/features/capabilities'
@@ -259,6 +269,7 @@ export interface FileRouteTypes {
     | '/capabilities/allowlist'
     | '/capabilities/callheavy'
     | '/capabilities/cloudmobile'
+    | '/capabilities/concurrent'
     | '/capabilities/forwarding'
     | '/capabilities/lookup'
     | '/features/capabilities'
@@ -283,6 +294,7 @@ export interface FileRouteTypes {
     | '/capabilities/allowlist'
     | '/capabilities/callheavy'
     | '/capabilities/cloudmobile'
+    | '/capabilities/concurrent'
     | '/capabilities/forwarding'
     | '/capabilities/lookup'
     | '/features/capabilities'
@@ -308,6 +320,7 @@ export interface RootRouteChildren {
   CapabilitiesAllowlistRoute: typeof CapabilitiesAllowlistRoute
   CapabilitiesCallheavyRoute: typeof CapabilitiesCallheavyRoute
   CapabilitiesCloudmobileRoute: typeof CapabilitiesCloudmobileRoute
+  CapabilitiesConcurrentRoute: typeof CapabilitiesConcurrentRoute
   CapabilitiesForwardingRoute: typeof CapabilitiesForwardingRoute
   CapabilitiesLookupRoute: typeof CapabilitiesLookupRoute
   FeaturesCapabilitiesRoute: typeof FeaturesCapabilitiesRoute
@@ -437,6 +450,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CapabilitiesCloudmobileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/capabilities/concurrent': {
+      id: '/capabilities/concurrent'
+      path: '/capabilities/concurrent'
+      fullPath: '/capabilities/concurrent'
+      preLoaderRoute: typeof CapabilitiesConcurrentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/capabilities/forwarding': {
       id: '/capabilities/forwarding'
       path: '/capabilities/forwarding'
@@ -492,6 +512,7 @@ const rootRouteChildren: RootRouteChildren = {
   CapabilitiesAllowlistRoute: CapabilitiesAllowlistRoute,
   CapabilitiesCallheavyRoute: CapabilitiesCallheavyRoute,
   CapabilitiesCloudmobileRoute: CapabilitiesCloudmobileRoute,
+  CapabilitiesConcurrentRoute: CapabilitiesConcurrentRoute,
   CapabilitiesForwardingRoute: CapabilitiesForwardingRoute,
   CapabilitiesLookupRoute: CapabilitiesLookupRoute,
   FeaturesCapabilitiesRoute: FeaturesCapabilitiesRoute,

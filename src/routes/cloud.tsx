@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { MessageSquare, Phone, PhoneCall, Server } from "lucide-react";
 import {
   BigHeading,
@@ -182,6 +182,14 @@ function CloudPage() {
         </div>
         <div className="mt-4">
           <PullQuote>the call and the text are the same conversation.</PullQuote>
+        </div>
+        <div className="mt-4">
+          <Link
+            to="/capabilities/concurrent"
+            className="border-b border-primary text-[10px] uppercase tracking-[0.12em] text-primary"
+          >
+            the capability sheet behind this
+          </Link>
         </div>
       </DocBox>
 

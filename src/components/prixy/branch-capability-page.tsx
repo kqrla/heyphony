@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { BigHeading, BriefNote, CellGrid, DocBox, MetaRow, StripLabel } from "@/components/prixy/document-parts";
 
 type CapabilityItem = { title: string; description: string; marker?: string };
@@ -7,6 +8,8 @@ export type BranchCapability = {
   status: string;
   summary: string;
   items: CapabilityItem[];
+  // optional page-specific sections, rendered between the sheet and the boundaries
+  extra?: ReactNode;
   boundary: string;
 };
 
@@ -30,6 +33,7 @@ export function BranchCapabilityPage({ page }: { page: BranchCapability }) {
     <BriefNote>{page.summary}</BriefNote>
     <StripLabel>capability sheet</StripLabel>
     <CellGrid items={page.items} columns={2} />
+    {page.extra}
     <DocBox label="boundaries"><p className="text-sm leading-relaxed text-foreground">{page.boundary}</p></DocBox>
   </div>;
 }
