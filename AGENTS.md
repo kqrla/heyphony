@@ -9,3 +9,4 @@
 - Keep Pick directly addressable with no inbound site links, and Get and Compare linked only from the footer; these are secondary reading, not primary navigation.
 - Store service-selection facts and setup delivery states in a browser-safe data module so coverage, selection guidance, and rule tests share one source without connecting providers.
 - Prebundle the shared dialog and slot packages at dev startup alongside the template's React dependencies to avoid lazy-route discovery changing optimizer generations in an open preview.
+- Render the roadmap as an unframed vertical timeline within the shared document shell so milestones can be scanned without a table.

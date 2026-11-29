@@ -4,7 +4,6 @@ import {
   BriefNote,
   DocBox,
   MetaRow,
-  NumberedList,
   Prose,
   StripLabel,
 } from "../components/prixy/document-parts";
@@ -16,7 +15,7 @@ export const Route = createFileRoute("/roadmap")({
       {
         name: "description",
         content:
-          "heyphony's path from a local telephone inbox to verified providers, stronger calling tools, and carefully gated communication surfaces.",
+           "Heyphony's roadmap: carrier verification, on-call tools, agent framework integrations, and plugins for Codex and Claude Code.",
       },
       { property: "og:title", content: "roadmap | where heyphony goes next" },
       {
@@ -32,39 +31,83 @@ export const Route = createFileRoute("/roadmap")({
 
 const stages = [
   {
-    title: "now / make the baseline legible",
-    description:
-      "number setup, sms intake, a deduplicated local inbox, read marks, threads, call history, voicemail import, cli access, and a local browser interface.",
+    status: "now",
+    title: "make the baseline legible",
+    items: [
+      "number setup and sms intake",
+      "a deduplicated local inbox, read marks, and threads",
+      "call history and voicemail import",
+      "cli access and a local browser interface",
+    ],
   },
   {
-    title: "prove / real carrier deliveries",
-    description:
-      "exercise each provider model with real accounts, actual sms delivery, voice registration, and media. adapter presence alone does not close this stage.",
+    status: "available / through clawtel",
+    title: "omnichannel and meetings",
+    items: [
+      "omni and meetings already work through clawtel",
+      "a working delivery surface, distinct from the standalone heyphony branches",
+    ],
   },
   {
-    title: "integrate / the mcp tool surface",
-    description:
-      "carry the broadest branch's structured tools, javascript sdk, allow and lookup integration, calling code, and live timeline through repeatable end-to-end checks.",
+    status: "prove",
+    title: "real carrier deliveries",
+    items: [
+      "exercise each provider model with real accounts",
+      "verify actual sms delivery, voice registration, and media",
+      "adapter presence alone does not close this stage",
+    ],
   },
   {
-    title: "on-call / tool calling and query making",
-    description:
-      "while a call is live, let the agent call tools and make queries mid-conversation: look something up, read a record, check a thread, and bring the result back into the same call without ending it.",
+    status: "integrate",
+    title: "the mcp tool surface",
+    items: [
+      "structured tools and the javascript sdk",
+      "allow and lookup integration, calling code, and the live timeline",
+      "repeatable end-to-end checks across the broadest branch's surface",
+    ],
   },
   {
-    title: "harden / deployment and data boundaries",
-    description:
-      "document tls, provider authentication, restrictive file permissions, retention, rate limits, service management, and safe remote access without generalizing one branch's gates to every branch.",
+    status: "on-call",
+    title: "tool calling and query making",
+    items: [
+      "call tools and make queries while the conversation is live",
+      "look something up, read a record, or check a thread",
+      "bring the result back into the same call without ending it",
+    ],
   },
   {
-    title: "extend / calling and device control",
-    description:
-      "move from local audio and simulated ring proofs toward real registered calls, reliable handoffs, and clearly bounded android or ios support.",
+    status: "planned / integrations",
+    title: "agent frameworks",
+    items: [
+      "integrate with agent frameworks like vercel adk and google adk",
+      "make heyphony's communication tools available inside framework-based agents",
+    ],
   },
   {
-    title: "available / omnichannel and meetings through clawtel",
-    description:
-      "omni and meetings already work through clawtel. distinguish this working delivery surface from the standalone heyphony branches.",
+    status: "planned / plugins",
+    title: "codex, claude code, and more",
+    items: [
+      "plugins for codex and claude code",
+      "bring the phone-number workflow into coding-agent environments",
+    ],
+  },
+  {
+    status: "harden",
+    title: "deployment and data boundaries",
+    items: [
+      "tls, provider authentication, and restrictive file permissions",
+      "retention, rate limits, service management, and safe remote access",
+      "keep each branch's gates explicit rather than generalizing them to every branch",
+    ],
+  },
+  {
+    status: "extend",
+    title: "calling and device control",
+    items: [
+      "move beyond local audio and simulated ring proofs",
+      "real registered calls and reliable handoffs",
+      "clearly bounded android or ios support",
+    ],
   },
 ];
 
@@ -100,9 +143,27 @@ function RoadmapPage() {
         </Prose>
       </DocBox>
 
-      <DocBox label="stages">
-        <NumberedList items={stages} />
-      </DocBox>
+      <section aria-label="roadmap timeline" className="px-6 py-10 sm:px-12 sm:py-14">
+        <ol className="mx-auto max-w-2xl">
+          {stages.map((stage, index) => (
+            <li key={stage.title} className="relative border-l border-dashed border-primary/35 pb-10 pl-7 last:border-l-transparent last:pb-0 sm:pl-9">
+              <span aria-hidden="true" className={`absolute -left-1.5 top-1 size-3 rounded-full border-2 border-primary ${index < 2 ? "bg-primary" : "bg-background"}`} />
+              <p className="mb-2 text-[10px] text-muted-foreground">
+                {String(index + 1).padStart(2, "0")} · {stage.status}
+              </p>
+              <h2 className="mb-3 text-lg font-medium leading-snug text-primary sm:text-xl">{stage.title}</h2>
+              <ul className="space-y-2 text-xs leading-relaxed text-foreground">
+                {stage.items.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span aria-hidden="true" className="text-primary">·</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
   );
 }

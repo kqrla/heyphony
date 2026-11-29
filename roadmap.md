@@ -2,6 +2,9 @@
 
 ## current work
 
+- [ ] replace the roadmap stage table with a reference-inspired vertical timeline
+- [ ] add planned agent-framework integrations and Codex / Claude Code plugins; verify and commit
+
 - [ ] correct concurrent context sharing around mid-call text/image inspection and spoken follow-up
 - [ ] verify repo-supported scope, the updated reading flow, and commit the correction
 
